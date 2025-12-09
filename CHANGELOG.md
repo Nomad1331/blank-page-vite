@@ -1,6 +1,14 @@
 # CHANGELOG
 
 All notable changes to the Solo Leveling System will be documented in this file.
+## [1.18.3] - 2025-12-09
+
+### Added
+- **XP Boosts Level Gate**: XP Boost Shop now requires Level 10 to access
+  - Shows lock icon on tab when below level 10
+  - Displays locked state with progress bar showing current level vs required level
+  - Prevents new players from accessing powerful boosts too early
+
 ## [1.18.2] - 2025-12-09
 
 ### Fixed
