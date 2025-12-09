@@ -7,11 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { usePlayerStats } from "@/hooks/usePlayerStats";
 import { storage } from "@/lib/storage";
 import { toast } from "@/hooks/use-toast";
-import { Home, Lock, Upload, X, Download, FileUp } from "lucide-react";
+import { Home, Lock, Upload, X, Download, FileUp, BookOpen } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { CARD_FRAMES, getRarityColor } from "@/lib/cardFrames";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { StatsCardFrame } from "@/components/StatsCardFrame";
+import { TutorialModal } from "@/components/TutorialModal";
 
 const AVATAR_OPTIONS = [
   { id: "fighter", emoji: "⚔️", name: "Fighter", description: "Master of combat" },
@@ -37,6 +38,7 @@ const Customize = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
   const [hasMounted, setHasMounted] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(false);
   const [selectedAvatar, setSelectedAvatar] = useState(stats.avatar || "default");
   const [selectedTitle, setSelectedTitle] = useState(stats.title || "Awakened Hunter");
   const [customName, setCustomName] = useState(stats.name);
@@ -450,11 +452,30 @@ const Customize = () => {
           </p>
         </Card>
 
+        {/* Help & Tutorial */}
+        <Card className="p-6 bg-card border-primary/30 lg:col-span-2">
+          <h2 className="text-2xl font-bold text-primary mb-4 font-cinzel">Help & Tutorial</h2>
+          <p className="text-sm text-muted-foreground mb-4">
+            New to the System? Review the tutorial to learn about quests, habits, gates, and more.
+          </p>
+          <Button
+            onClick={() => setShowTutorial(true)}
+            variant="outline"
+            className="gap-2 border-primary/50 hover:bg-primary/10"
+          >
+            <BookOpen className="w-4 h-4" />
+            View Tutorial
+          </Button>
+        </Card>
+
         {/* Auto-save indicator */}
         <div className="lg:col-span-2 flex justify-center">
           <p className="text-sm text-muted-foreground italic">Changes are saved automatically</p>
         </div>
       </div>
+
+      {/* Tutorial Modal */}
+      <TutorialModal open={showTutorial} onComplete={() => setShowTutorial(false)} />
     </div>
   );
 };

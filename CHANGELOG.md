@@ -1,6 +1,22 @@
 # CHANGELOG
 
 All notable changes to the Solo Leveling System will be documented in this file.
+## [1.19.0] - 2025-12-09
+
+### Added
+- **Onboarding Tutorial System**: Comprehensive 7-step tutorial for new players
+  - Automatically shows after first-time setup completes
+  - Covers: Welcome, Daily Quests, Habits, Gates, Leveling Up, Rewards, Quick Start Tips
+  - Beautiful animated UI matching Solo Leveling aesthetic
+  - Progress dots to navigate between steps
+  - Skip button for returning players
+  - "View Tutorial" button added to Customize page for replaying anytime
+- **TutorialModal Component**: New reusable component at `src/components/TutorialModal.tsx`
+
+### Technical
+- Added `hasSeenTutorial` property to player stats for tracking tutorial completion
+- Tutorial shows automatically once, then accessible from Customize page
+
 ## [1.18.3] - 2025-12-09
 
 ### Added
