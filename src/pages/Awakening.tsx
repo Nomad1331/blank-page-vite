@@ -55,13 +55,15 @@ const Awakening = () => {
   };
 
   const handleTutorialComplete = () => {
+    // Read fresh stats from storage instead of using stale state
+    const currentStats = storage.getStats();
     const updatedStats = {
-      ...stats,
+      ...currentStats,
       hasSeenTutorial: true,
     };
     storage.setStats(updatedStats);
     setShowTutorial(false);
-    window.location.reload(); // Reload to update stats
+    // No reload needed - just close the modal
   };
 
   const statsList = [

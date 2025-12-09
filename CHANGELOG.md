@@ -1,6 +1,19 @@
 # CHANGELOG
 
 All notable changes to the Solo Leveling System will be documented in this file.
+## [1.19.1] - 2025-12-09
+
+### Fixed
+- **Tutorial Loop Bug**: Fixed issue where completing the tutorial would loop back to the first-time setup screen
+  - The problem was that `handleTutorialComplete` used stale React state instead of reading fresh data from localStorage
+  - Now reads current stats from storage before updating `hasSeenTutorial` flag
+  - Removed unnecessary page reload after tutorial completion
+
+### Added
+- **Ko-Fi Donation Button**: Added "Support the Hunter" button to Rewards page header
+  - Links to creator's Ko-Fi page (https://ko-fi.com/nomad1331)
+  - Styled to match Solo Leveling theme with heart icon
+
 ## [1.19.0] - 2025-12-09
 
 ### Added
