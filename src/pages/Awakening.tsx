@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import XPHistoryPanel from "@/components/XPHistoryPanel";
 import { FirstTimeSetup } from "@/components/FirstTimeSetup";
+import { TutorialModal } from "@/components/TutorialModal";
 import { PlayerProfileCard } from "@/components/PlayerProfileCard";
 import { ShareableStatsCard } from "@/components/ShareableStatsCard";
 import { Plus } from "lucide-react";
@@ -27,6 +28,7 @@ const Awakening = () => {
     return unsubscribe;
   }, []);
   const [showFirstTimeSetup, setShowFirstTimeSetup] = useState(false);
+  const [showTutorial, setShowTutorial] = useState(false);
   
   const xpForNextLevel = getXPForNextLevel();
   const currentLevelXP = getCurrentLevelXP();
@@ -45,9 +47,20 @@ const Awakening = () => {
       avatar,
       title,
       isFirstTime: false,
+      hasSeenTutorial: false, // Mark that tutorial should be shown
     };
     storage.setStats(updatedStats);
     setShowFirstTimeSetup(false);
+    setShowTutorial(true); // Show tutorial after setup
+  };
+
+  const handleTutorialComplete = () => {
+    const updatedStats = {
+      ...stats,
+      hasSeenTutorial: true,
+    };
+    storage.setStats(updatedStats);
+    setShowTutorial(false);
     window.location.reload(); // Reload to update stats
   };
 
@@ -72,6 +85,9 @@ const Awakening = () => {
 
       {/* Show first-time setup if needed */}
       <FirstTimeSetup open={showFirstTimeSetup} onComplete={handleFirstTimeComplete} />
+      
+      {/* Show tutorial after first-time setup */}
+      <TutorialModal open={showTutorial} onComplete={handleTutorialComplete} />
 
       <Tabs defaultValue="status" className="w-full">
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-3 mb-6">
