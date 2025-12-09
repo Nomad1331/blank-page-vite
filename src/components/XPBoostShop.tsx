@@ -73,13 +73,23 @@ export const XPBoostShop = () => {
     const stored = localStorage.getItem("soloLevelingActiveBoost");
     if (!stored) return null;
     
-    const boost = JSON.parse(stored);
-    // Check if expired
-    if (new Date(boost.expiresAt) < new Date()) {
+    try {
+      const boost = JSON.parse(stored) as ActiveBoost | null;
+      // Check if boost is null or invalid
+      if (!boost || !boost.expiresAt) {
+        localStorage.removeItem("soloLevelingActiveBoost");
+        return null;
+      }
+      // Check if expired
+      if (new Date(boost.expiresAt) < new Date()) {
+        localStorage.removeItem("soloLevelingActiveBoost");
+        return null;
+      }
+      return boost;
+    } catch {
       localStorage.removeItem("soloLevelingActiveBoost");
       return null;
     }
-    return boost;
   });
 
   const purchaseBoost = (item: BoostItem) => {

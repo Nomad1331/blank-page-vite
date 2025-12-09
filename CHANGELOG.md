@@ -1,6 +1,14 @@
 # CHANGELOG
 
 All notable changes to the Solo Leveling System will be documented in this file.
+## [1.18.2] - 2025-12-09
+
+### Fixed
+- **XP Boost Shop Crash**: Fixed "Cannot read properties of null (reading 'expiresAt')" error that caused blank screen
+  - Added null check for parsed boost object before accessing expiresAt property
+  - Added try-catch wrapper for JSON.parse to handle malformed localStorage data
+  - Cleans up invalid localStorage entries automatically
+
 ## [1.18.1] - 2025-12-09
 
 ### Fixed
