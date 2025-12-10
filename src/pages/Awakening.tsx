@@ -10,7 +10,7 @@ import { FirstTimeSetup } from "@/components/FirstTimeSetup";
 import { TutorialModal } from "@/components/TutorialModal";
 import { PlayerProfileCard } from "@/components/PlayerProfileCard";
 import { ShareableStatsCard } from "@/components/ShareableStatsCard";
-import { Plus } from "lucide-react";
+import { Plus, Heart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { LevelUpAnimation } from "@/components/LevelUpAnimation";
 import { onLevelUp } from "@/hooks/usePlayerStats";
@@ -235,6 +235,21 @@ const Awakening = () => {
             >
               🎁 Open Reward Centre
             </Button>
+
+            <a
+              href="https://ko-fi.com/nomad1331"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block"
+            >
+              <Button
+                variant="outline"
+                className="w-full gap-2 border-secondary/50 hover:bg-secondary/10 text-secondary hover:text-secondary"
+              >
+                <Heart className="w-4 h-4" />
+                Support the Hunter
+              </Button>
+            </a>
           </div>
           <p className="text-center text-sm text-muted-foreground mt-4">
             The System uses me, and I use The System

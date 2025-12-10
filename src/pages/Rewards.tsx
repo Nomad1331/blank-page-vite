@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Home, Lock, Heart } from "lucide-react";
+import { Home, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { RewardCentre } from "@/components/RewardCentre";
 import { XPBoostShop } from "@/components/XPBoostShop";
@@ -23,29 +23,14 @@ const Rewards = () => {
           </h1>
           <p className="text-muted-foreground">Claim your rewards and purchase boosts</p>
         </div>
-        <div className="flex gap-2">
-          <a
-            href="https://ko-fi.com/nomad1331"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button
-              variant="outline"
-              className="gap-2 border-secondary/50 hover:bg-secondary/10 text-secondary hover:text-secondary"
-            >
-              <Heart className="w-4 h-4" />
-              Support the Hunter
-            </Button>
-          </a>
-          <Button
-            onClick={() => navigate("/")}
-            variant="outline"
-            className="gap-2 border-primary/50 hover:bg-primary/10"
-          >
-            <Home className="w-4 h-4" />
-            Back to Awakening
-          </Button>
-        </div>
+        <Button
+          onClick={() => navigate("/")}
+          variant="outline"
+          className="gap-2 border-primary/50 hover:bg-primary/10"
+        >
+          <Home className="w-4 h-4" />
+          Back to Awakening
+        </Button>
       </div>
 
       <Tabs defaultValue="rewards" className="w-full">
